@@ -1,0 +1,87 @@
+Вариант 1
+
+
+
+a = int(input())
+b = int(input())
+
+str1 = str(abs(a))
+str2 = str(abs(b))
+
+if str1[0] == str2[0]:
+    print("Первые два числа совпадают")
+else:
+    print("Первые два числа не совпадают")
+
+
+
+s = input("Введите строку: ")
+
+if len(s) > 1:
+    print(s[-2])
+
+
+
+
+fio = input("Введите ваше ФИО: ")
+city = input("Введите город (или страну), который хотели бы посетить: ")
+eda = input("Введите ваше любимое блюдо: ")
+cvet = input("Введите цвет вашего телефона: ")
+book = input("Введите название вашей любимой книги: ")
+
+with open("text.txt", "w", encoding="utf-8") as file:
+    file.write(fio + "\\n")
+    file.write(city + "\\n")
+    file.write(eda + "\\n")
+    file.write(cvet + "\\n")
+    file.write(book + "\\n")
+
+print("Данные успешно записаны в text.txt")
+
+
+
+
+
+
+user_input = input("text.txt:\n")
+
+with open("text.txt", "w", encoding="utf-8") as file:
+    file.write(user_input)
+
+with open("text.txt", "r", encoding="utf-8") as file:
+    text = file.read()
+
+with open("cipher_text.txt", "w", encoding="utf-8") as file:
+    for char in text:
+        if char.isalpha():
+            a = ord('A') if char.isupper() else ord('a')
+            file.write(chr((ord(char) - a + 1) % 26 + a))
+        else:
+            file.write(char)
+
+print("Текст успешно зашифрован и записан в файл cipher_text.txt")
+
+
+
+
+
+
+numbers = [1, 2, 3, 4, 5]
+
+sum_of_squares = sum(i**2 for i in numbers)
+
+print(sum_of_squares)
+
+
+
+
+
+
+list = [1, 2, 3, 4, 5, 3, 6]
+print(list)
+print("Какое число нужно удалить?")
+delite = int(input())
+
+while delite in list:
+    list.remove(delite)
+print(list)
